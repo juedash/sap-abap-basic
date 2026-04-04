@@ -1,0 +1,8 @@
+@EndUserText.label: 'Access Control'
+@MappingRole: true
+define role ZS4D401_ACCESS {
+    grant
+        select
+            on ZS4D401_AIR_WITH_DCL
+                where country = 'DE';
+}

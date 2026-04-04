@@ -1,0 +1,63 @@
+managed implementation in class ZBP_R_A28_CONNECTION unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_A28_CONNECTION alias ZrA28Connection
+persistent table ZA28_CONNECTION
+extensible
+draft table ZA28_CNNECTION_D
+etag master LocalLastChanged
+lock master total etag LastChanged
+authorization master( global )
+{
+  field ( mandatory : create )
+   CarrierID,
+   ConnectionID;
+
+  field ( readonly )
+   UUID,
+   CreatedBy,
+   LastChangedBy,
+   LocalLastChanged,
+   LastChanged;
+
+  field ( numbering : managed )
+   UUID;
+
+  field ( readonly : update )
+   CarrierID,
+   ConnectionID;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for ZA28_CONNECTION corresponding extensible
+  {
+    UUID = UUID;
+    CarrierID = CARRIER_ID;
+    ConnectionID = CONNECTION_ID;
+    AirportFromID = AIRPORT_FROM_ID;
+    CityFrom = CITY_FROM;
+    AirportToID = AIRPORT_TO_ID;
+    CityTo = CITY_TO;
+    DepartureTime = DEPARTURE_TIME;
+    ArrivalTime = ARRIVAL_TIME;
+    Distance = DISTANCE;
+    DistanceUnit = DISTANCE_UNIT;
+    CreatedBy = CREATED_BY;
+    LastChangedBy = LAST_CHANGED_BY;
+    LocalLastChanged = LOCAL_LAST_CHANGED;
+    LastChanged = LAST_CHANGED;
+  }
+
+  validation ChecksemanticKey on save {create; update;}
+
+}

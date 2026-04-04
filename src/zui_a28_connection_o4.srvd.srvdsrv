@@ -1,0 +1,11 @@
+@EndUserText: {
+  label: 'Service Definition for ZC_A28_CONNECTION'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_A28_CONNECTION'
+  }
+}
+define service ZUI_A28_CONNECTION_O4 provider contracts odata_v4_ui {
+  expose ZC_A28_CONNECTION;
+}
